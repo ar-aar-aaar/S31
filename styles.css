@@ -1357,7 +1357,7 @@ input {
 .lower-collage {
   position: relative;
   width: min(100%, 760px);
-  min-height: 820px;
+  min-height: 1050px;
   margin: 0 auto 110px;
   overflow: hidden;
 }
@@ -1375,31 +1375,31 @@ input {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .lower-photo-left {
   top: 22px;
   left: 2%;
   width: 43%;
-  height: 330px;
+  aspect-ratio: 3 / 4;
   transform: rotate(-5deg);
 }
 
 .lower-photo-main {
   z-index: 2;
-  top: 190px;
+  top: 250px;
   left: 29%;
   width: 48%;
-  height: 430px;
+  aspect-ratio: 4 / 3;
   transform: rotate(2deg);
 }
 
 .lower-photo-right {
-  top: 500px;
+  top: 590px;
   right: 0;
   width: 43%;
-  height: 270px;
+  aspect-ratio: 3 / 4;
   transform: rotate(5deg);
 }
 
@@ -1440,20 +1440,17 @@ input {
 
   .lower-photo-left {
     width: 48%;
-    height: 250px;
   }
 
   .lower-photo-main {
     top: 150px;
     left: 24%;
     width: 56%;
-    height: 330px;
   }
 
   .lower-photo-right {
     top: 410px;
     width: 48%;
-    height: 230px;
   }
 
   .lower-collage-note {
