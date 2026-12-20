@@ -1151,6 +1151,8 @@ input {
 @media (max-width: 700px) {
   .emo-page {
     padding: 0 12px 96px;
+    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   .emo-header {
@@ -1284,11 +1286,32 @@ input {
   }
 
   .background-collage {
-    inset: 650px -80px 500px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    inset: 650px 0 500px;
+    overflow: hidden;
+    transform: none;
   }
 
   .background-collage img {
     width: 170px;
     height: 220px;
+  }
+
+  .background-collage img:nth-child(1) {
+    left: -58px;
+  }
+
+  .background-collage img:nth-child(2) {
+    right: -52px;
+  }
+
+  .background-collage img:nth-child(3) {
+    left: 28%;
+  }
+
+  .emo-page .music-player {
+    width: 100vw;
   }
 }
