@@ -1365,10 +1365,10 @@ input {
 .lower-photo {
   position: absolute;
   margin: 0;
-  overflow: hidden;
-  border: 8px solid #d8d3cb;
-  background: #d8d3cb;
-  box-shadow: 12px 14px 0 #090909c2;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  filter: drop-shadow(10px 12px 7px #09090999);
 }
 
 .lower-photo img {
@@ -1378,29 +1378,52 @@ input {
   object-fit: contain;
 }
 
+.lower-photo::before,
+.lower-photo::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: -13px;
+  width: 82px;
+  height: 23px;
+  background: #c8b27bce;
+  box-shadow: 0 1px 2px #0007;
+  pointer-events: none;
+}
+
+.lower-photo::before {
+  left: 8px;
+  transform: rotate(-23deg);
+}
+
+.lower-photo::after {
+  right: 8px;
+  transform: rotate(18deg);
+}
+
 .lower-photo-left {
   top: 22px;
   left: 2%;
   width: 43%;
   aspect-ratio: 3 / 4;
-  transform: rotate(-5deg);
+  transform: rotate(-7deg);
 }
 
 .lower-photo-main {
   z-index: 2;
-  top: 250px;
-  left: 29%;
+  top: 220px;
+  left: 27%;
   width: 48%;
   aspect-ratio: 4 / 3;
-  transform: rotate(2deg);
+  transform: rotate(4deg);
 }
 
 .lower-photo-right {
-  top: 590px;
-  right: 0;
+  top: 540px;
+  right: 1%;
   width: 43%;
   aspect-ratio: 3 / 4;
-  transform: rotate(5deg);
+  transform: rotate(-4deg);
 }
 
 .lower-collage-note {
@@ -1435,21 +1458,30 @@ input {
   }
 
   .lower-photo {
-    border-width: 5px;
+    filter: drop-shadow(6px 7px 5px #09090999);
+  }
+
+  .lower-photo::before,
+  .lower-photo::after {
+    top: -10px;
+    width: 52px;
+    height: 16px;
   }
 
   .lower-photo-left {
     width: 48%;
+    left: 0;
   }
 
   .lower-photo-main {
-    top: 150px;
-    left: 24%;
+    top: 155px;
+    left: 21%;
     width: 56%;
   }
 
   .lower-photo-right {
-    top: 410px;
+    top: 390px;
+    right: 0;
     width: 48%;
   }
 
