@@ -16,26 +16,48 @@
       <p class="album-credit">una carta basada en recuerdos que todavía gritan</p>
     </header>
 
-    <section class="collage" aria-label="Collage de recuerdos">
-      <figure class="photo-cut photo-main">
-        <img src="img/blabla.webp" alt="Retrato artístico estilo emo usado para el collage">
+    <section class="vertical-collage" aria-label="Collage vertical de recuerdos">
+      <div class="collage-top">
+        <figure class="taped-photo taped-photo-top">
+          <img src="img/juntas.jpg" alt="Foto con ella y conmigo">
+          <span class="paper-tape" aria-hidden="true"></span>
+        </figure>
+        <figure class="taped-photo taped-photo-top">
+          <img src="img/blabla.webp" alt="Retrato principal">
+          <span class="paper-tape" aria-hidden="true"></span>
+        </figure>
+      </div>
+
+      <figure class="taped-photo photo-main">
+        <img src="img/blabla.webp" alt="Retrato principal estilo emo">
         <figcaption>¿recuerdas esto?</figcaption>
+        <span class="paper-tape" aria-hidden="true"></span>
       </figure>
 
-      <figure class="photo-cut photo-detail photo-detail-one">
-        <img src="img/blabla.webp" alt="">
-      </figure>
+      <div class="collage-bottom">
+        <figure class="taped-photo taped-photo-bottom">
+          <img src="img/juntas.jpg" alt="Foto juntas">
+          <span class="paper-tape" aria-hidden="true"></span>
+        </figure>
+        <figure class="taped-photo taped-photo-bottom">
+          <img src="img/blabla.webp" alt="Retrato principal recortado">
+          <span class="paper-tape" aria-hidden="true"></span>
+        </figure>
+        <figure class="taped-photo taped-photo-bottom">
+          <img src="img/juntas.jpg" alt="Otro recuerdo juntas">
+          <span class="paper-tape" aria-hidden="true"></span>
+        </figure>
+      </div>
 
-      <figure class="photo-cut photo-detail photo-detail-two">
-        <img src="img/blabla.webp" alt="">
-      </figure>
-
-      <div class="tape tape-one" aria-hidden="true"></div>
-      <div class="tape tape-two" aria-hidden="true"></div>
       <p class="scribble scribble-one" aria-hidden="true">no cambies nunca</p>
       <p class="scribble scribble-two" aria-hidden="true">18 / feliz cumpleaños</p>
-      <p class="handwritten-note">No todo lo bonito tiene que sonar feliz.</p>
     </section>
+
+    <div class="background-collage" aria-hidden="true">
+      <img src="img/juntas.jpg" alt="">
+      <img src="img/blabla.webp" alt="">
+      <img src="img/juntas.jpg" alt="">
+    </div>
 
     <article class="birthday-letter emo-letter">
       <p class="letter-kicker">A quien hizo que hasta el caos tuviera buena música</p>
