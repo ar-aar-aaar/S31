@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Una sorpresa para ti</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="gate.js" defer></script>
+</head>
+<body class="gate-page">
+  <main class="gate-card">
+    <p class="eyebrow">UNA SORPRESA TE ESPERA</p>
+    <h1>Antes de entrar…</h1>
+    <p class="gate-copy">Escribe la contraseña para continuar.</p>
+
+    <form id="password-form" class="password-form">
+      <label for="password">Contraseña</label>
+      <div class="input-row">
+        <input id="password" name="password" type="text" autocomplete="off" spellcheck="false" aria-describedby="form-message" autofocus>
+        <button type="submit">Continuar <span aria-hidden="true">→</span></button>
+      </div>
+      <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+    </form>
+
+    <section class="hints" aria-labelledby="hints-title">
+      <h2 id="hints-title">Pistas</h2>
+      <p id="hints-empty" class="hints-empty">Cada intento desbloquea una pista.</p>
+      <ol id="hints-list" class="hints-list" aria-live="polite"></ol>
+    </section>
+  </main>
+  <footer class="gate-footer">Hecho con cariño, solo para ti.</footer>
+</body>
+</html>

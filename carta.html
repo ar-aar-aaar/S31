@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff6e9">
+  <title>¡Feliz cumpleaños!</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="carta.js" defer></script>
+</head>
+<body class="letter-page">
+  <main class="birthday-scene">
+    <div class="spark spark-one" aria-hidden="true">✦</div>
+    <div class="spark spark-two" aria-hidden="true">✧</div>
+
+    <div class="fire-lizards" aria-hidden="true">
+      <svg class="lizard lizard-one" viewBox="0 0 180 150">
+        <path class="tail" d="M37 111 C12 119 18 143 37 135 C24 129 36 123 48 124"/>
+        <path class="flame" d="M32 137 C17 127 31 119 32 111 C45 124 48 132 32 137Z"/>
+        <ellipse class="body" cx="91" cy="98" rx="43" ry="28"/>
+        <ellipse class="belly" cx="97" cy="103" rx="24" ry="18"/>
+        <path class="neck" d="M105 82 C103 58 116 48 136 52 C151 55 155 68 148 80 L128 94Z"/>
+        <ellipse class="head" cx="137" cy="63" rx="27" ry="21"/>
+        <circle class="eye" cx="147" cy="60" r="3.2"/>
+        <path class="smile" d="M145 73 Q153 77 159 71"/>
+        <path class="leg" d="M69 114 Q65 130 54 130 M106 118 Q109 130 120 130"/>
+        <circle class="toe" cx="51" cy="131" r="4"/>
+        <circle class="toe" cx="123" cy="131" r="4"/>
+      </svg>
+      <svg class="lizard lizard-two" viewBox="0 0 180 150">
+        <path class="tail" d="M37 111 C12 119 18 143 37 135 C24 129 36 123 48 124"/>
+        <path class="flame" d="M32 137 C17 127 31 119 32 111 C45 124 48 132 32 137Z"/>
+        <ellipse class="body" cx="91" cy="98" rx="43" ry="28"/>
+        <ellipse class="belly" cx="97" cy="103" rx="24" ry="18"/>
+        <path class="neck" d="M105 82 C103 58 116 48 136 52 C151 55 155 68 148 80 L128 94Z"/>
+        <ellipse class="head" cx="137" cy="63" rx="27" ry="21"/>
+        <circle class="eye" cx="147" cy="60" r="3.2"/>
+        <path class="smile" d="M145 73 Q153 77 159 71"/>
+        <path class="leg" d="M69 114 Q65 130 54 130 M106 118 Q109 130 120 130"/>
+        <circle class="toe" cx="51" cy="131" r="4"/>
+        <circle class="toe" cx="123" cy="131" r="4"/>
+      </svg>
+      <svg class="lizard lizard-three" viewBox="0 0 180 150">
+        <path class="tail" d="M37 111 C12 119 18 143 37 135 C24 129 36 123 48 124"/>
+        <path class="flame" d="M32 137 C17 127 31 119 32 111 C45 124 48 132 32 137Z"/>
+        <ellipse class="body" cx="91" cy="98" rx="43" ry="28"/>
+        <ellipse class="belly" cx="97" cy="103" rx="24" ry="18"/>
+        <path class="neck" d="M105 82 C103 58 116 48 136 52 C151 55 155 68 148 80 L128 94Z"/>
+        <ellipse class="head" cx="137" cy="63" rx="27" ry="21"/>
+        <circle class="eye" cx="147" cy="60" r="3.2"/>
+        <path class="smile" d="M145 73 Q153 77 159 71"/>
+        <path class="leg" d="M69 114 Q65 130 54 130 M106 118 Q109 130 120 130"/>
+        <circle class="toe" cx="51" cy="131" r="4"/>
+        <circle class="toe" cx="123" cy="131" r="4"/>
+      </svg>
+    </div>
+
+    <section class="ball-reveal" aria-label="Una Pokébola se abre">
+      <div class="pokeball" aria-hidden="true">
+        <div class="ball-top"></div>
+        <div class="ball-bottom"></div>
+        <div class="ball-center"><span></span></div>
+      </div>
+      <p class="choose-message">¡Yo te elijo!</p>
+    </section>
+
+    <article class="birthday-letter">
+      <p class="eyebrow">HOY ES UN DÍA ESPECIAL</p>
+      <h1>¡Feliz cumpleaños!</h1>
+      <p class="letter-greeting">Para una amiga increíble:</p>
+      <p class="letter-body">Ojalá este nuevo año de vida venga lleno de aventuras, risas inesperadas y momentos que quieras guardar para siempre. Gracias por tu amistad, por tu forma tan bonita de estar y por hacer que los días sean mejores.</p>
+      <p class="letter-body">Que nunca te falten motivos para brillar ni compañeros de equipo para cada aventura. Te mereces un día tan maravilloso como tú.</p>
+      <p class="letter-signoff">Con mucho cariño <span aria-hidden="true">♥</span></p>
+    </article>
+  </main>
+
+  <aside class="music-player" aria-label="Reproductor de música">
+    <div class="album-art" aria-hidden="true"><span>♪</span></div>
+    <div class="track-info">
+      <strong>Una melodía para ti</strong>
+      <span>Chiptune original · 8-bit</span>
+    </div>
+    <div class="player-controls">
+      <button id="play-button" class="play-button" type="button" aria-label="Reproducir música">
+        <span id="play-icon" aria-hidden="true">▶</span>
+      </button>
+      <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
+      <span id="player-state" class="player-state" role="status">Preparando…</span>
+    </div>
+    <button id="volume-button" class="volume-button" type="button" aria-label="Silenciar música" aria-pressed="false">♫</button>
+  </aside>
+</body>
+</html>
