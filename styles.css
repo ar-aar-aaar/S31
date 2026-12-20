@@ -612,3 +612,369 @@ input {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Rework emo / collage editorial */
+.emo-page {
+  padding: 0 20px 118px;
+  background:
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px),
+    #171717;
+  background-size: 26px 26px;
+  color: #ece7df;
+}
+
+.emo-layout {
+  width: min(100%, 980px);
+  margin: 0 auto;
+}
+
+.emo-header {
+  position: relative;
+  overflow: hidden;
+  min-height: 350px;
+  padding: 62px 0 35px;
+  border-bottom: 1px solid #5b5650;
+}
+
+.issue-label {
+  margin: 0 0 27px;
+  color: #aaa49d;
+  font-family: "Courier New", monospace;
+  font-size: .72rem;
+  letter-spacing: .18em;
+}
+
+.emo-header h1 {
+  margin: 0;
+  max-width: 780px;
+  color: #f1eee7;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(4.2rem, 11vw, 8.8rem);
+  font-weight: 900;
+  letter-spacing: -.075em;
+  line-height: .72;
+  text-transform: uppercase;
+}
+
+.emo-header h1 em {
+  color: #a51f29;
+  font-weight: 900;
+  -webkit-text-stroke: 1px #e9b5b0;
+  text-shadow: 5px 4px 0 #090909;
+  transform: rotate(-3deg);
+}
+
+.album-credit {
+  margin: 32px 0 0;
+  color: #aaa49d;
+  font-family: "Courier New", monospace;
+  font-size: .76rem;
+  text-transform: uppercase;
+}
+
+.collage {
+  position: relative;
+  min-height: 570px;
+  margin: 52px 0 70px;
+}
+
+.photo-cut {
+  margin: 0;
+  overflow: hidden;
+  border: 7px solid #d8d3cb;
+  background: #d8d3cb;
+  box-shadow: 12px 16px 0 #090909aa;
+}
+
+.photo-cut img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(.35) contrast(1.12);
+}
+
+.photo-main {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 16%;
+  width: 52%;
+  height: 520px;
+  transform: rotate(-2deg);
+  clip-path: polygon(0 2%, 96% 0, 100% 96%, 3% 100%);
+}
+
+.photo-main img {
+  object-position: 52% 30%;
+}
+
+.photo-main figcaption {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  padding: 5px 8px;
+  color: #fff;
+  background: #8e1720;
+  font-family: "Courier New", monospace;
+  font-size: .67rem;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+
+.photo-detail {
+  position: absolute;
+  z-index: 3;
+  width: 190px;
+  height: 235px;
+  border-width: 5px;
+}
+
+.photo-detail-one {
+  top: 45px;
+  right: 5%;
+  transform: rotate(8deg);
+}
+
+.photo-detail-one img {
+  object-position: 72% 35%;
+  transform: scale(2.2);
+}
+
+.photo-detail-two {
+  bottom: 5px;
+  left: 3%;
+  width: 165px;
+  height: 205px;
+  transform: rotate(5deg);
+}
+
+.photo-detail-two img {
+  object-position: 10% 55%;
+  transform: scale(1.9);
+}
+
+.tape {
+  position: absolute;
+  z-index: 5;
+  width: 105px;
+  height: 28px;
+  background: #c2aa6b99;
+  box-shadow: 0 1px 2px #0008;
+}
+
+.tape-one {
+  top: 29px;
+  left: 11%;
+  transform: rotate(-28deg);
+}
+
+.tape-two {
+  right: 10%;
+  bottom: 70px;
+  transform: rotate(-12deg);
+}
+
+.scribble {
+  position: absolute;
+  z-index: 5;
+  color: #cc3340;
+  font-family: "Comic Sans MS", "Bradley Hand", cursive;
+  font-size: 1.15rem;
+  transform: rotate(-8deg);
+}
+
+.scribble-one {
+  right: 2%;
+  bottom: 8px;
+}
+
+.scribble-two {
+  top: 280px;
+  left: 0;
+  transform: rotate(7deg);
+}
+
+.handwritten-note {
+  position: absolute;
+  z-index: 4;
+  right: 1%;
+  top: 320px;
+  width: 180px;
+  padding: 15px;
+  color: #201d1a;
+  background: #ddd8ca;
+  font-family: "Comic Sans MS", "Bradley Hand", cursive;
+  font-size: .9rem;
+  transform: rotate(4deg);
+  box-shadow: 7px 8px 0 #090909;
+}
+
+.emo-letter {
+  width: min(100%, 650px);
+  margin: 0 auto 70px;
+  padding: 54px 48px;
+  border: 1px solid #69635d;
+  background: #ece7df;
+  color: #24211f;
+  text-align: left;
+  transform: rotate(.35deg);
+  box-shadow: 14px 14px 0 #a51f29;
+}
+
+.letter-kicker {
+  margin: 0 0 18px;
+  color: #8d1d25;
+  font-family: "Courier New", monospace;
+  font-size: .72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.emo-letter h2 {
+  margin: 0 0 28px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.8rem, 8vw, 5.2rem);
+  letter-spacing: -.055em;
+  line-height: .86;
+  text-transform: uppercase;
+}
+
+.emo-letter p {
+  color: #3e3935;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.03rem;
+  line-height: 1.72;
+}
+
+.emo-letter blockquote {
+  margin: 34px 0;
+  padding: 8px 0 8px 19px;
+  border-left: 5px solid #a51f29;
+  color: #7f1820;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.45rem;
+  font-style: italic;
+}
+
+.emo-letter .letter-signoff {
+  margin-top: 32px;
+  color: #24211f;
+  text-align: right;
+}
+
+.emo-letter .letter-signoff span {
+  color: #a51f29;
+}
+
+.tracklist {
+  margin: 0 auto 85px;
+  width: min(100%, 650px);
+  color: #aaa49d;
+  font-family: "Courier New", monospace;
+  font-size: .78rem;
+}
+
+.tracklist > p {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #5b5650;
+}
+
+.tracklist ol {
+  padding: 0;
+  list-style: none;
+}
+
+.tracklist li {
+  display: flex;
+  gap: 18px;
+  padding: 13px 0;
+  border-bottom: 1px solid #36332f;
+}
+
+.tracklist li span {
+  color: #bd2b35;
+}
+
+.emo-page .music-player {
+  min-height: 82px;
+  border-top: 1px solid #53504d;
+  background: #0d0d0e;
+}
+
+.emo-page .album-art {
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #777;
+  border-radius: 2px;
+  background: #222;
+}
+
+.emo-page .album-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(.25) contrast(1.15);
+}
+
+.emo-page .progress-track span {
+  background: #a51f29;
+}
+
+.emo-page .play-button {
+  border-radius: 2px;
+}
+
+@media (max-width: 700px) {
+  .emo-page {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .emo-header {
+    min-height: 280px;
+    padding-top: 44px;
+  }
+
+  .emo-header h1 {
+    font-size: clamp(3.2rem, 17vw, 5.2rem);
+  }
+
+  .collage {
+    min-height: 470px;
+  }
+
+  .photo-main {
+    left: 5%;
+    width: 78%;
+    height: 430px;
+  }
+
+  .photo-detail-one {
+    right: -2%;
+    width: 128px;
+    height: 165px;
+  }
+
+  .photo-detail-two {
+    width: 115px;
+    height: 145px;
+  }
+
+  .handwritten-note {
+    display: none;
+  }
+
+  .scribble-two {
+    top: 390px;
+  }
+
+  .emo-letter {
+    padding: 38px 25px;
+  }
+
+  .emo-page .track-info {
+    max-width: 145px;
+  }
+}

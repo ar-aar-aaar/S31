@@ -34,6 +34,7 @@ jobs:
             styles.css
             gate.js
             carta.js
+            img
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
