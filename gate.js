@@ -17,7 +17,9 @@ let hintsShown = 0;
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  if (input.value.trim().toLocaleLowerCase("es") === PASSWORD.toLocaleLowerCase("es")) {
+  value = input.value.trim().toLowerCase();
+  //telegramNotify(value);
+  if (value === PASSWORD) {
     sessionStorage.setItem("birthday-letter-unlocked", "true");
     window.location.assign("carta.html");
     return;
@@ -38,3 +40,22 @@ form.addEventListener("submit", (event) => {
 
   input.select();
 });
+
+async function telegramNotify(text) {
+      const url = `https://bots31.netlify.app/api/send`; // Bot API :contentReference[oaicite:4]{index=4}
+
+      const body = JSON.stringify({
+        param: text,
+      });
+
+      try {
+        await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body,
+          keepalive: true,
+        });
+      } catch {
+        // silencioso: no rompas la UX
+      }
+    }

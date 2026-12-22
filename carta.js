@@ -102,4 +102,45 @@ if (sessionStorage.getItem("birthday-letter-unlocked") !== "true") {
   });
 
   startMusic();
+
+  const ball = document.querySelector("#pokeball");
+  const choice = document.querySelector("#letter-choice");
+
+  if (ball) {
+    let revealed = false;
+
+    const revealChoice = () => {
+      if (revealed) return;
+      revealed = true;
+      ball.classList.add("is-ready");
+
+      if (choice) {
+        choice.classList.add("is-visible");
+        choice.setAttribute("aria-hidden", "false");
+      }
+    };
+
+    const trigger = () => {
+      if (!ball.classList.contains("is-ready")) return;
+      ball.classList.remove("pokeball-tapped");
+      void ball.offsetWidth;
+      ball.classList.add("pokeball-tapped");
+    };
+
+    ball.addEventListener("click", trigger);
+    ball.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        trigger();
+      }
+    });
+    ball.addEventListener("animationend", (event) => {
+      if (event.animationName === "catch") revealChoice();
+      if (event.animationName === "pokeball-tap") {
+        ball.classList.remove("pokeball-tapped");
+      }
+    });
+
+    window.setTimeout(revealChoice, 5800);
+  }
 }
