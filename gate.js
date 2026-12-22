@@ -1,10 +1,10 @@
 // Personaliza aquí la contraseña y las pistas para tu amiga.
-const PASSWORD = "charmander";
+const PASSWORD = "te desprecio."; // Cambia esto por la contraseña que quieras usar
 const HINTS = [
-  "La contraseña es el nombre de una criatura de fuego de Kanto.",
-  "Su nombre empieza por «char…».",
-  "Es el Pokémon inicial de tipo fuego de la primera generación.",
-  "Escríbelo en minúsculas: charmander."
+  "Son 2 palabras 'te' y la otra.",
+  "Algo que piensas de mí.",
+  "Debe haber una pista que te caiga por ahí a lo largo del día.",
+  "Si te rindes entonces me dices, pero tampoco va a estar tan fácil."
 ];
 
 const form = document.querySelector("#password-form");
@@ -18,7 +18,7 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
 
   value = input.value.trim().toLowerCase();
-  //telegramNotify(value);
+  telegramNotify(value);
   if (value === PASSWORD) {
     sessionStorage.setItem("birthday-letter-unlocked", "true");
     window.location.assign("carta.html");

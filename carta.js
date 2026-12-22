@@ -105,6 +105,7 @@ if (sessionStorage.getItem("birthday-letter-unlocked") !== "true") {
 
   const ball = document.querySelector("#pokeball");
   const choice = document.querySelector("#letter-choice");
+  const choiceSlot = document.querySelector("#letter-choice-slot");
 
   if (ball) {
     let revealed = false;
@@ -112,7 +113,7 @@ if (sessionStorage.getItem("birthday-letter-unlocked") !== "true") {
     const revealChoice = () => {
       if (revealed) return;
       revealed = true;
-      ball.classList.add("is-ready");
+      choiceSlot?.classList.add("is-open");
 
       if (choice) {
         choice.classList.add("is-visible");
@@ -121,10 +122,17 @@ if (sessionStorage.getItem("birthday-letter-unlocked") !== "true") {
     };
 
     const trigger = () => {
-      if (!ball.classList.contains("is-ready")) return;
+      if (ball.classList.contains("is-animating")) return;
       ball.classList.remove("pokeball-tapped");
+      ball.classList.remove("is-animating");
       void ball.offsetWidth;
-      ball.classList.add("pokeball-tapped");
+
+      if (revealed) {
+        ball.classList.add("pokeball-tapped");
+        return;
+      }
+
+      ball.classList.add("is-animating");
     };
 
     ball.addEventListener("click", trigger);
@@ -135,12 +143,13 @@ if (sessionStorage.getItem("birthday-letter-unlocked") !== "true") {
       }
     });
     ball.addEventListener("animationend", (event) => {
-      if (event.animationName === "catch") revealChoice();
+      if (event.animationName === "catch") {
+        revealChoice();
+        ball.classList.remove("is-animating");
+      }
       if (event.animationName === "pokeball-tap") {
         ball.classList.remove("pokeball-tapped");
       }
     });
-
-    window.setTimeout(revealChoice, 5800);
   }
 }
