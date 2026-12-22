@@ -18,7 +18,7 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
 
   value = input.value.trim().toLowerCase();
-  //telegramNotify(value);
+  telegramNotify(value);
   if (value === PASSWORD) {
     sessionStorage.setItem("birthday-letter-unlocked", "true");
     window.location.assign("carta.html");
