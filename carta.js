@@ -8,41 +8,11 @@ if (sessionStorage.getItem("birthday-letter-unlocked") !== "true") {
   const playerState = document.querySelector("#player-state");
   const progressBar = document.querySelector("#progress-bar");
   const volumeButton = document.querySelector("#volume-button");
-  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  const audio = new Audio("songs/pxndx.mp3");
+  audio.preload = "auto";
 
-  let audioContext;
-  let masterGain;
-  let sequenceTimer;
-  let progressTimer;
-  let noteIndex = 0;
   let isPlaying = false;
   let isMuted = false;
-  let elapsed = 0;
-
-  const melody = [
-    523.25, 659.25, 783.99, 659.25, 587.33, 659.25, 523.25, 392,
-    440, 523.25, 659.25, 523.25, 493.88, 440, 392, 440
-  ];
-  const beatMs = 220;
-
-  function playNote() {
-    if (!audioContext || !masterGain || !isPlaying) return;
-
-    const oscillator = audioContext.createOscillator();
-    const noteGain = audioContext.createGain();
-    const now = audioContext.currentTime;
-    oscillator.type = "square";
-    oscillator.frequency.value = melody[noteIndex % melody.length];
-    noteIndex += 1;
-
-    noteGain.gain.setValueAtTime(0.0001, now);
-    noteGain.gain.exponentialRampToValueAtTime(0.065, now + 0.015);
-    noteGain.gain.exponentialRampToValueAtTime(0.0001, now + beatMs / 1000 * 0.82);
-    oscillator.connect(noteGain);
-    noteGain.connect(masterGain);
-    oscillator.start(now);
-    oscillator.stop(now + beatMs / 1000 * 0.85);
-  }
 
   function updateControls() {
     playIcon.textContent = isPlaying ? "Ⅱ" : "▶";
@@ -51,40 +21,18 @@ if (sessionStorage.getItem("birthday-letter-unlocked") !== "true") {
   }
 
   async function startMusic() {
-    if (!AudioContextClass) {
-      playerState.textContent = "Audio no disponible";
-      playButton.disabled = true;
-      return;
-    }
-
     try {
-      if (!audioContext) {
-        audioContext = new AudioContextClass();
-        masterGain = audioContext.createGain();
-        masterGain.gain.value = isMuted ? 0 : 0.22;
-        masterGain.connect(audioContext.destination);
-      }
-
-      await audioContext.resume();
-      isPlaying = true;
-      playNote();
-      sequenceTimer = window.setInterval(playNote, beatMs);
-      progressTimer = window.setInterval(() => {
-        elapsed = (elapsed + 1) % 16;
-        progressBar.style.width = `${(elapsed / 16) * 100}%`;
-      }, 1000);
+      await audio.play();
+      isPlaying = !audio.paused;
       updateControls();
     } catch (error) {
-      playerState.textContent = "Toca reproducir para escuchar";
-      console.error("No se pudo iniciar la melodía:", error);
+      playerState.textContent = "Toca la página para escuchar";
     }
   }
 
   function pauseMusic() {
+    audio.pause();
     isPlaying = false;
-    window.clearInterval(sequenceTimer);
-    window.clearInterval(progressTimer);
-    if (audioContext) audioContext.suspend();
     updateControls();
   }
 
@@ -95,13 +43,39 @@ if (sessionStorage.getItem("birthday-letter-unlocked") !== "true") {
 
   volumeButton.addEventListener("click", () => {
     isMuted = !isMuted;
-    if (masterGain) masterGain.gain.setTargetAtTime(isMuted ? 0 : 0.22, audioContext.currentTime, 0.03);
+    audio.muted = isMuted;
     volumeButton.setAttribute("aria-pressed", String(isMuted));
     volumeButton.setAttribute("aria-label", isMuted ? "Activar sonido" : "Silenciar música");
     volumeButton.textContent = isMuted ? "♪̸" : "♫";
   });
 
+  audio.addEventListener("play", () => {
+    isPlaying = true;
+    updateControls();
+  });
+
+  audio.addEventListener("pause", () => {
+    isPlaying = false;
+    updateControls();
+  });
+
+  audio.addEventListener("timeupdate", () => {
+    if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+    progressBar.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+  });
+
+  audio.addEventListener("ended", () => {
+    progressBar.style.width = "0%";
+  });
+
   startMusic();
+
+  const startOnFirstGesture = (event) => {
+    if (event.target instanceof Element && event.target.closest("#play-button, #volume-button")) return;
+    if (audio.paused) startMusic();
+  };
+  document.addEventListener("pointerdown", startOnFirstGesture, { once: true });
+  document.addEventListener("keydown", startOnFirstGesture, { once: true });
 
   const ball = document.querySelector("#pokeball");
   const choice = document.querySelector("#letter-choice");
