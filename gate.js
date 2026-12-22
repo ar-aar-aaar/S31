@@ -1,5 +1,5 @@
 // Personaliza aquí la contraseña y las pistas para tu amiga.
-const PASSWORD = "te desprecio."; // Cambia esto por la contraseña que quieras usar
+const PASSWORD = "te desprecio"; // Cambia esto por la contraseña que quieras usar
 const HINTS = [
   "Son 2 palabras 'te' y la otra.",
   "Algo que piensas de mí.",
